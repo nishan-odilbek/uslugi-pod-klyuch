@@ -61,46 +61,9 @@
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
-/* Большие мониторы (шире 1440): вёрстка на всю ширину, всё плавно
-   растёт пропорционально макету 1440 и останавливается на 1920 (×1.33).
-   Формула: значение_в_макете / 1440 × 100vw */
-@media (min-width: 1441px) {
-  :root {
-    --container-max: 2560px;
-    --margin: clamp(60px, 4.167vw, 80px);
-    --gutter: clamp(16px, 1.111vw, 21px);
-    --header-h: clamp(88px, 6.111vw, 104px);
-    --section-y: clamp(100px, 6.944vw, 133px);
-    --radius: clamp(12px, .833vw, 16px);
-
-    --fs-h1: clamp(64px, 4.444vw, 85px);
-    --fs-h2: clamp(64px, 4.444vw, 85px);
-    --fs-h3: clamp(32px, 2.222vw, 43px);
-    --fs-h4: clamp(24px, 1.667vw, 32px);
-    --fs-body: clamp(20px, 1.389vw, 27px);
-    --fs-nav: clamp(20px, 1.389vw, 27px);
-    --fs-number: clamp(132px, 9.167vw, 176px);
-    --fs-marquee: clamp(132px, 9.167vw, 176px);
-    --fs-num: clamp(32px, 2.222vw, 43px);
-    --fs-lead: clamp(24px, 1.667vw, 32px);
-    --fs-ss: clamp(16px, 1.111vw, 21px);
-    --fs-s: clamp(14px, .972vw, 19px);
-    --fs-btn: clamp(20px, 1.389vw, 27px);
-    --fs-btn-sm: clamp(16px, 1.111vw, 21px);
-
-    --logo-w: clamp(112px, 7.778vw, 149px);
-    --nav-gap: clamp(44px, 3.056vw, 59px);
-    --title-gap: clamp(64px, 4.444vw, 85px);
-    --hero-side: clamp(484px, 34.4vw, 660px);
-    --hero-title-max: clamp(660px, 45.83vw, 880px);
-    --service-min-h: clamp(480px, 33.33vw, 640px);
-    --step-min-h: clamp(388px, 26.94vw, 517px);
-    --cta-title-max: clamp(820px, 56.94vw, 1093px);
-    --text-max: clamp(600px, 41.67vw, 800px);
-    --note-max: clamp(640px, 44.44vw, 853px);
-    --case-desc-max: clamp(380px, 26.39vw, 507px);
-  }
-}
+/* Большие мониторы (шире 1440): размеры как в макете 1440, содержимое
+   ограничено --container-max и стоит по центру. Фоны и полноширинные фото
+   тянутся на весь экран. */
 
 /* Планшет 768: 12 кол., поля 24, гаттер 16 */
 @media (max-width: 1023px) {
@@ -395,14 +358,14 @@ body.menu-open { overflow: hidden; }
    чтобы на невысоких экранах кнопки оставались видны.
    ========================================================= */
 .hero {
-  --stage: clamp(680px, 100svh, clamp(900px, 62.5vw, 1200px));
+  --stage: clamp(680px, 100svh, 900px);
   --photo-w: calc(var(--stage) * .806);   /* 725 при 900 */
   --photo-top: calc(var(--stage) * .06);  /* 54 */
   --shots-top: calc(var(--stage) * .328); /* 295 */
   --shot-w: calc(var(--stage) * .309);    /* 278 */
   --shot-h: calc(var(--stage) * .19);     /* 171 */
   --text-top: calc(var(--stage) * .708);  /* 637 */
-  --text-bottom: clamp(72px, 5vw, 96px);
+  --text-bottom: 72px;
 
   position: relative;
   overflow: hidden;
@@ -997,7 +960,7 @@ a.case .h4 { transition: color .2s var(--ease); }
   border-radius: 4px;
   overflow: hidden;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23696969' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-4.5-4.5L9 18'/%3E%3Cpath d='m3 18 3.5-3.5L9 17'/%3E%3C/svg%3E") center / clamp(48px, 7vw, 120px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23696969' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-4.5-4.5L9 18'/%3E%3Cpath d='m3 18 3.5-3.5L9 17'/%3E%3C/svg%3E") center / clamp(48px, 7vw, 100px) no-repeat,
     #8C8C8C;
 }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
@@ -1074,7 +1037,6 @@ a.case .h4 { transition: color .2s var(--ease); }
 .case-img img, .case-bleed img { width: 100%; height: auto; }
 .case-bleed { background: var(--bg-base); }
 
-@media (min-width: 1441px) { .case-duo__col { max-width: 40vw; } }
 @media (max-width: 1023px) { .case-duo { grid-template-columns: 1fr; } .case-duo__col { max-width: 640px; } }
 @media (max-width: 767px) { .case-duo__col .h2 { margin-bottom: 20px; } }
 
@@ -1102,7 +1064,6 @@ a.case .h4 { transition: color .2s var(--ease); }
 .case-pair + .case-figure { margin-top: var(--figure-gap); }
 /* Отступ между изображениями кейса — 80px как в макете */
 :root { --figure-gap: 80px; }
-@media (min-width: 1441px) { :root { --figure-gap: clamp(80px, 5.556vw, 107px); } }
 @media (max-width: 1023px) { :root { --figure-gap: 64px; } }
 @media (max-width: 767px)  { :root { --figure-gap: 48px; } }
 .case-figure figcaption {
